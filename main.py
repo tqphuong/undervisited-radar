@@ -25,7 +25,7 @@ Approach (fitted on the 12 public practice snapshots):
     (growth bursts in the practice data do not last the whole month).
     The forecast is divided by the visits still needed to reach 100,000.
   * Spike trap. A one-day spike that fades (a day more than 4x the median
-    of the rest, followed by days averaging under 0.7x the spike, or a lone
+    of the rest, followed by days averaging under 0.8x the spike, or a lone
     last-day jump off a flat base) is not growth: such games are scored
     from their pre-spike baseline at slope 0.
   * Short histories are shrunk: a slope fitted on only a few days of a new
@@ -45,7 +45,7 @@ SLOPE_CAP = 0.20      # fastest daily log-growth we trust
 SLOPE_LO = -0.02      # mildest decline we project (faster falls are noise)
 PERSIST = 14          # days the fitted growth rate is assumed to last
 SHRINK = 4.0          # slope shrinkage for games with <= 5 nonzero days
-Q_FAVR = 0.5          # exponent on the favorites-share quality factor
+Q_FAVR = 0.9          # exponent on the favorites-share quality factor
 D_NONE = 1.08         # platform drift below this -> no-breakout week
 D_QUIET = 1.30        # drift below this -> quiet week
 D_VIRAL = 1.70        # drift at/above this -> viral week
@@ -102,7 +102,7 @@ def _game_features(game):
         if peak > 4 * max(1.0, _median(rest)):
             if peak_i < len(daily) - 1:
                 after = daily[peak_i + 1:]
-                if after and sum(after) / len(after) < 0.7 * peak:
+                if after and sum(after) / len(after) < 0.8 * peak:
                     spike = True
             else:
                 # lone jump on the last day: trusted only if the days
